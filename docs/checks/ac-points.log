@@ -2,11 +2,11 @@ AC编号|状态项|期望值|实测值|证据文件
 AC1|inputs_count|inputs/*.json 数量 = 10|PASS|docs/checks/ac1-structure.log
 AC1|outputs_count|outputs/*.json 数量 = 10|PASS|docs/checks/ac1-structure.log
 AC1|basename_match|两目录 basename 集合相等|PASS|docs/checks/ac1-structure.log
-AC1|type_count.salon|断言通过|PASS|docs/checks/ac1-structure.log
-AC1|type_count.matchmaking|断言通过|PASS|docs/checks/ac1-structure.log
-AC1|type_count.closed_door|断言通过|PASS|docs/checks/ac1-structure.log
-AC1|type_count.open_class|断言通过|PASS|docs/checks/ac1-structure.log
-AC1|type_count.member_exclusive|断言通过|PASS|docs/checks/ac1-structure.log
+AC1|type_count.salon|沙龙分享类型份数 = 2|PASS|docs/checks/ac1-structure.log
+AC1|type_count.matchmaking|资源对接会类型份数 = 2|PASS|docs/checks/ac1-structure.log
+AC1|type_count.closed_door|闭门会类型份数 = 2|PASS|docs/checks/ac1-structure.log
+AC1|type_count.open_class|公开课类型份数 = 2|PASS|docs/checks/ac1-structure.log
+AC1|type_count.member_exclusive|会员专享活动类型份数 = 2|PASS|docs/checks/ac1-structure.log
 AC1|type_enum|输入 type 取值只在 5 类枚举内|PASS|docs/checks/ac1-structure.log
 AC1|input_fields|12 个必填字段全部存在且非空（constraints/past_stats 允许空值但键存在）|PASS|docs/checks/ac1-structure.log
 AC1|time_window|end_at > start_at 且 capacity >= expected_attendees|PASS|docs/checks/ac1-structure.log
@@ -33,7 +33,7 @@ AC3|mean.fact_safety|断言通过|PASS|docs/checks/ac3-summary.log
 AC3|mean.language|断言通过|PASS|docs/checks/ac3-summary.log
 AC3|veto_count|汇总报告写明一票否决次数|PASS|docs/checks/ac3-summary.log
 AC3|gap_denominator|分差比例分母 = 50（10 份 × 5 维）|PASS|docs/checks/ac3-summary.log
-AC3|gap_ratio|分差 <= 1 元比例与 CSV 复算一致|PASS|docs/checks/ac3-summary.log
+AC3|gap_ratio|分差 <= 1 分的比例与 CSV 复算一致|PASS|docs/checks/ac3-summary.log
 AC3|gate_line|门槛判定行（PASS/FAIL）存在且与复算一致|PASS|docs/checks/ac3-summary.log
 AC3|threshold_text|门槛阈值原文写入报告|PASS|docs/checks/ac3-summary.log
 AC3|per_sample_rows|10 份逐份明细齐全|PASS|docs/checks/ac3-summary.log
@@ -41,4 +41,4 @@ AC3|missing_rater_raises|缺一人评分时脚本报错退出，不静默跳过|
 AC4|files_scanned|扫描 20 个文件（10 输入 + 10 输出）|20|docs/checks/ac4-fiction.log
 AC4|violations|violations = 0|0|docs/checks/ac4-fiction.log
 AC4|negative_control|反例必须被扫出 >= 1 条违规（证明检查会变红）|9 条（amount,brand,email,overreach,person_unmarked,phone）|docs/checks/ac4-fiction.log
-AC1-AC4|pytest|全部用例通过，退出码 0|============================= 30 passed in 0.32s ==============================，exit=0|docs/checks/pytest.log
+AC1-AC4|pytest|全部用例通过，退出码 0|============================= 30 passed in 0.35s ==============================，exit=0|docs/checks/pytest.log
