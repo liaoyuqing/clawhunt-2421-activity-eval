@@ -1,0 +1,88 @@
+command: python tools/check_fixtures.py --structure --json
+exit: 0
+
+{
+  "checks": [
+    {
+      "check": "ac1.inputs_count",
+      "ok": true,
+      "detail": "inputs/*.json = 10 (expect 10)"
+    },
+    {
+      "check": "ac1.outputs_count",
+      "ok": true,
+      "detail": "outputs/*.json = 10 (expect 10)"
+    },
+    {
+      "check": "ac1.basename_match",
+      "ok": true,
+      "detail": "inputs-only=[] outputs-only=[]"
+    },
+    {
+      "check": "ac1.type_count.salon",
+      "ok": true,
+      "detail": "沙龙分享 (salon) = 2 (expect 2): salon-1,salon-2"
+    },
+    {
+      "check": "ac1.type_count.matchmaking",
+      "ok": true,
+      "detail": "资源对接会 (matchmaking) = 2 (expect 2): matchmaking-1,matchmaking-2"
+    },
+    {
+      "check": "ac1.type_count.closed_door",
+      "ok": true,
+      "detail": "闭门会 (closed_door) = 2 (expect 2): closed_door-1,closed_door-2"
+    },
+    {
+      "check": "ac1.type_count.open_class",
+      "ok": true,
+      "detail": "公开课 (open_class) = 2 (expect 2): open_class-1,open_class-2"
+    },
+    {
+      "check": "ac1.type_count.member_exclusive",
+      "ok": true,
+      "detail": "会员专享活动 (member_exclusive) = 2 (expect 2): member_exclusive-1,member_exclusive-2"
+    },
+    {
+      "check": "ac1.type_enum",
+      "ok": true,
+      "detail": "unknown types: []"
+    },
+    {
+      "check": "ac1.input_fields",
+      "ok": true,
+      "detail": "missing/empty: []"
+    },
+    {
+      "check": "ac1.time_window",
+      "ok": true,
+      "detail": "bad windows: []"
+    },
+    {
+      "check": "ac1.output_elements",
+      "ok": true,
+      "detail": "missing: []"
+    },
+    {
+      "check": "ac1.risk_min3",
+      "ok": true,
+      "detail": "risks<3: []"
+    },
+    {
+      "check": "ac1.agenda_15min",
+      "ok": true,
+      "detail": "non-15-minute blocks: []"
+    },
+    {
+      "check": "ac1.io_consistent",
+      "ok": true,
+      "detail": "title/type mismatch: []"
+    },
+    {
+      "check": "ac1.schema_valid",
+      "ok": true,
+      "detail": "schema=output.schema.json files=10 invalid=[]"
+    }
+  ],
+  "failed": 0
+}

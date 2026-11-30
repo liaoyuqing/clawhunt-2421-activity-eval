@@ -1,0 +1,19 @@
+command: python tools/summarize.py --check
+exit: 0
+SUMMARY_OK: E:\AI接单\Clawhunt\delivery\work\2421\repo\evals\ops\event_plan\summary.md matches CSV recomputation
+
+command: python tools/check_rubric.py --summary
+
+PASS ac3.mean.structure                 dim mean structure = 4.150 present
+PASS ac3.mean.executability             dim mean executability = 3.850 present
+PASS ac3.mean.fit                       dim mean fit = 3.950 present
+PASS ac3.mean.fact_safety               dim mean fact_safety = 4.200 present
+PASS ac3.mean.language                  dim mean language = 4.150 present
+PASS ac3.veto_count                     veto count 0 present
+PASS ac3.gap_denominator                gap denominator = 50 (expect 50 = 10 samples x 5 dimensions)
+PASS ac3.gap_ratio                      gap ratio 92.00% present
+PASS ac3.gate_line                      gate line PASS present
+PASS ac3.threshold_text                 threshold sentence present
+PASS ac3.per_sample_rows                all 10 sample ids listed
+PASS ac3.missing_rater_raises           raised ScoreError: sample salon-2 has no score from rater2 (refuse to skip silently)
+checks: 12, failed: 0

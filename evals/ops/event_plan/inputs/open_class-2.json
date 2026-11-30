@@ -1,0 +1,24 @@
+{
+  "sample_id": "open_class-2",
+  "feature_code": "ops.event_plan",
+  "event_title": "示例咨询有限公司· 公开课：复盘 SOP 的 5 个字段",
+  "type": "open_class",
+  "goal": "参训人员课后按 SOP 提交 1 份复盘记录，格式完整率达到八成",
+  "target_audience": "会员企业项目经理与运营主管，需要统一复盘口径",
+  "expected_attendees": 32,
+  "start_at": "2027-01-14T14:00:00+08:00",
+  "end_at": "2027-01-14T17:00:00+08:00",
+  "venue_name": "示例园区会议中心 1 号厅",
+  "capacity": 45,
+  "speakers": [
+    {
+      "name": "谢澜（虚构）",
+      "org": "示例咨询有限公司",
+      "title": "培训讲师",
+      "public": true
+    }
+  ],
+  "constraints": "不点评参训企业真实项目；案例统一使用虚构材料",
+  "past_stats": null,
+  "notes": "虚构样例，仅用于离线评测；输出进入 AI 复核队列，不得直接对外发送。"
+}

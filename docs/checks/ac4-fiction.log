@@ -1,0 +1,19 @@
+command: python tools/check_fiction.py --negative --json
+exit: 0
+
+{
+  "files_scanned": 20,
+  "violations": 0,
+  "details": [],
+  "negative": {
+    "violations": 9,
+    "rules": [
+      "amount",
+      "brand",
+      "email",
+      "overreach",
+      "person_unmarked",
+      "phone"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+AC编号|状态项|期望值|实测值|证据文件
+AC1|inputs_count|inputs/*.json 数量 = 10|PASS|docs/checks/ac1-structure.log
+AC1|outputs_count|outputs/*.json 数量 = 10|PASS|docs/checks/ac1-structure.log
+AC1|basename_match|两目录 basename 集合相等|PASS|docs/checks/ac1-structure.log
+AC1|type_count.salon|断言通过|PASS|docs/checks/ac1-structure.log
+AC1|type_count.matchmaking|断言通过|PASS|docs/checks/ac1-structure.log
+AC1|type_count.closed_door|断言通过|PASS|docs/checks/ac1-structure.log
+AC1|type_count.open_class|断言通过|PASS|docs/checks/ac1-structure.log
+AC1|type_count.member_exclusive|断言通过|PASS|docs/checks/ac1-structure.log
+AC1|type_enum|输入 type 取值只在 5 类枚举内|PASS|docs/checks/ac1-structure.log
+AC1|input_fields|12 个必填字段全部存在且非空（constraints/past_stats 允许空值但键存在）|PASS|docs/checks/ac1-structure.log
+AC1|time_window|end_at > start_at 且 capacity >= expected_attendees|PASS|docs/checks/ac1-structure.log
+AC1|output_elements|每份输出五要素（议程/分工/物料/节奏/风险）均非空|PASS|docs/checks/ac1-structure.log
+AC1|risk_min3|风险预案 >= 3 条|PASS|docs/checks/ac1-structure.log
+AC1|agenda_15min|每个议程段落时长为 15 分钟整数倍|PASS|docs/checks/ac1-structure.log
+AC1|io_consistent|输出与同名输入的 event_title/type 一致|PASS|docs/checks/ac1-structure.log
+AC1|schema_valid|10 份输出全部通过 output.schema.json 校验|PASS|docs/checks/ac1-structure.log
+AC2|dimension_count|评分说明含 5 个维度|PASS|docs/checks/ac2-rubric.log
+AC2|score_blocks_total|维度×分值示例块 >= 25|PASS|docs/checks/ac2-rubric.log
+AC2|every_dimension_full|每维 1/2/3/4/5 五档齐全|PASS|docs/checks/ac2-rubric.log
+AC2|block_triplet|每块都含判定要点 + 判定示例 + 判定理由|PASS|docs/checks/ac2-rubric.log
+AC2|anchor_2_4|2 分与 4 分均有锚定描述|PASS|docs/checks/ac2-rubric.log
+AC2|veto_items|4 条一票否决项逐字出现|PASS|docs/checks/ac2-rubric.log
+AC2|veto_count|否决小节数 = 4|PASS|docs/checks/ac2-rubric.log
+AC2|csv_header|CSV 模板表头含 5 维 + 4 否决 + 评分人 + sample_id|PASS|docs/checks/ac2-rubric.log
+AC2|avg_gate_documented|门槛（各维均分 >= 3.5）写入说明|PASS|docs/checks/ac2-rubric.log
+AC2|example_shared_source|所有判定示例锚定同一份虚构样例 salon-1|PASS|docs/checks/ac2-rubric.log
+AC2|reference_fragment_in_samples|锚定的样例文件真实存在|PASS|docs/checks/ac2-rubric.log
+AC3|mean.structure|断言通过|PASS|docs/checks/ac3-summary.log
+AC3|mean.executability|断言通过|PASS|docs/checks/ac3-summary.log
+AC3|mean.fit|断言通过|PASS|docs/checks/ac3-summary.log
+AC3|mean.fact_safety|断言通过|PASS|docs/checks/ac3-summary.log
+AC3|mean.language|断言通过|PASS|docs/checks/ac3-summary.log
+AC3|veto_count|汇总报告写明一票否决次数|PASS|docs/checks/ac3-summary.log
+AC3|gap_denominator|分差比例分母 = 50（10 份 × 5 维）|PASS|docs/checks/ac3-summary.log
+AC3|gap_ratio|分差 <= 1 元比例与 CSV 复算一致|PASS|docs/checks/ac3-summary.log
+AC3|gate_line|门槛判定行（PASS/FAIL）存在且与复算一致|PASS|docs/checks/ac3-summary.log
+AC3|threshold_text|门槛阈值原文写入报告|PASS|docs/checks/ac3-summary.log
+AC3|per_sample_rows|10 份逐份明细齐全|PASS|docs/checks/ac3-summary.log
+AC3|missing_rater_raises|缺一人评分时脚本报错退出，不静默跳过|PASS|docs/checks/ac3-summary.log
+AC4|files_scanned|扫描 20 个文件（10 输入 + 10 输出）|20|docs/checks/ac4-fiction.log
+AC4|violations|violations = 0|0|docs/checks/ac4-fiction.log
+AC4|negative_control|反例必须被扫出 >= 1 条违规（证明检查会变红）|9 条（amount,brand,email,overreach,person_unmarked,phone）|docs/checks/ac4-fiction.log
+AC1-AC4|pytest|全部用例通过，退出码 0|============================= 30 passed in 0.32s ==============================，exit=0|docs/checks/pytest.log

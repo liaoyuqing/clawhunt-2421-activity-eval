@@ -1,0 +1,24 @@
+{
+  "sample_id": "matchmaking-2",
+  "feature_code": "ops.event_plan",
+  "event_title": "示例数字营销有限公司· 复购场景对接会",
+  "type": "matchmaking",
+  "goal": "围绕复购场景撮合 20 场洽谈，产出 6 条可试点的联合方案方向",
+  "target_audience": "会员企业客户运营负责人与渠道合作负责人",
+  "expected_attendees": 36,
+  "start_at": "2026-12-19T14:00:00+08:00",
+  "end_at": "2026-12-19T17:00:00+08:00",
+  "venue_name": "示例中心 B 座 2 层洽谈区",
+  "capacity": 48,
+  "speakers": [
+    {
+      "name": "何舟（虚构）",
+      "org": "示例数字营销有限公司",
+      "title": "运营总监",
+      "public": true
+    }
+  ],
+  "constraints": "不承诺成交量；对接记录仅内部使用",
+  "past_stats": null,
+  "notes": "虚构样例，仅用于离线评测；输出进入 AI 复核队列，不得直接对外发送。"
+}

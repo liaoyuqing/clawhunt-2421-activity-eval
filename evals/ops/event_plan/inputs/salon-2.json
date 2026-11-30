@@ -1,0 +1,24 @@
+{
+  "sample_id": "salon-2",
+  "feature_code": "ops.event_plan",
+  "event_title": "示例咨询有限公司· 老会员回流沙龙：三个触点把沉默会员叫回来",
+  "type": "salon",
+  "goal": "把 30 家近 6 个月未参与活动的会员企业重新激活，现场完成 10 次一对一回访登记",
+  "target_audience": "会员企业中负责客户维护的运营与客服负责人，近半年活跃度偏低",
+  "expected_attendees": 28,
+  "start_at": "2026-12-17T13:30:00+08:00",
+  "end_at": "2026-12-17T16:30:00+08:00",
+  "venue_name": "示例园区会议中心 1 号厅",
+  "capacity": 40,
+  "speakers": [
+    {
+      "name": "黄立（虚构）",
+      "org": "示例咨询有限公司",
+      "title": "客户成功经理",
+      "public": true
+    }
+  ],
+  "constraints": "",
+  "past_stats": null,
+  "notes": "虚构样例，仅用于离线评测；输出进入 AI 复核队列，不得直接对外发送。"
+}

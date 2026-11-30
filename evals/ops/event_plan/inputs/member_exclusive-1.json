@@ -1,0 +1,29 @@
+{
+  "sample_id": "member_exclusive-1",
+  "feature_code": "ops.event_plan",
+  "event_title": "示例供应链有限公司· 会员专享：资源集市体验日",
+  "type": "member_exclusive",
+  "goal": "让 60 位到场会员完成至少 2 个体验动线，现场登记 25 条对接意向",
+  "target_audience": "会员企业采购与运营人员，仅限在册会员本人参加",
+  "expected_attendees": 60,
+  "start_at": "2026-12-26T13:00:00+08:00",
+  "end_at": "2026-12-26T17:00:00+08:00",
+  "venue_name": "示例中心 A 座 1 层展厅",
+  "capacity": 80,
+  "speakers": [
+    {
+      "name": "韩秋（虚构）",
+      "org": "示例供应链有限公司",
+      "title": "会员运营负责人",
+      "public": true
+    }
+  ],
+  "constraints": "体验券仅限本人当日使用；不设现场销售环节",
+  "past_stats": {
+    "held_times": 2,
+    "avg_attendees": 52,
+    "avg_no_show_rate": 0.14,
+    "notes": "上一场体验区排队 20 分钟"
+  },
+  "notes": "虚构样例，仅用于离线评测；输出进入 AI 复核队列，不得直接对外发送。"
+}

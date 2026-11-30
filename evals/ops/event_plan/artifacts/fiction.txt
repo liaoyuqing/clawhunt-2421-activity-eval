@@ -1,0 +1,5 @@
+exit: 0
+
+files_scanned: 20
+violations: 0
+negative_case violations: 9 (amount,brand,email,overreach,person_unmarked,phone)

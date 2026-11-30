@@ -1,0 +1,35 @@
+{
+  "sample_id": "salon-1",
+  "feature_code": "ops.event_plan",
+  "event_title": "示例智造集团（虚构）· 获客方法论沙龙：把线索池变成可复用内容",
+  "type": "salon",
+  "goal": "让 12 家会员企业在活动后 7 天内各自产出一份可复用的获客内容清单，并沉淀 20 条有效线索",
+  "target_audience": "会员企业市场与销售负责人，团队规模 20 至 100 人，正在搭建自有获客渠道",
+  "expected_attendees": 40,
+  "start_at": "2026-12-10T14:00:00+08:00",
+  "end_at": "2026-12-10T17:00:00+08:00",
+  "venue_name": "示例中心 A 座 3 层多功能厅",
+  "capacity": 50,
+  "speakers": [
+    {
+      "name": "陈明（虚构）",
+      "org": "示例智造集团（虚构）",
+      "title": "信息化总监",
+      "public": true
+    },
+    {
+      "name": "林清（虚构）",
+      "org": "示例咨询有限公司",
+      "title": "合伙人",
+      "public": true
+    }
+  ],
+  "constraints": "不涉及报价与商务条款；分享内容仅限方法，不点评同行；现场不发放任何促销物料",
+  "past_stats": {
+    "held_times": 3,
+    "avg_attendees": 33,
+    "avg_no_show_rate": 0.18,
+    "notes": "上一场问答超时 25 分钟"
+  },
+  "notes": "虚构样例，仅用于离线评测；输出进入 AI 复核队列，不得直接对外发送。"
+}

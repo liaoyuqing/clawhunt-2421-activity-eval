@@ -1,0 +1,19 @@
+exit: 0
+
+PASS ac1.inputs_count             inputs/*.json = 10 (expect 10)
+PASS ac1.outputs_count            outputs/*.json = 10 (expect 10)
+PASS ac1.basename_match           inputs-only=[] outputs-only=[]
+PASS ac1.type_count.salon         沙龙分享 (salon) = 2 (expect 2): salon-1,salon-2
+PASS ac1.type_count.matchmaking   资源对接会 (matchmaking) = 2 (expect 2): matchmaking-1,matchmaking-2
+PASS ac1.type_count.closed_door   闭门会 (closed_door) = 2 (expect 2): closed_door-1,closed_door-2
+PASS ac1.type_count.open_class    公开课 (open_class) = 2 (expect 2): open_class-1,open_class-2
+PASS ac1.type_count.member_exclusive 会员专享活动 (member_exclusive) = 2 (expect 2): member_exclusive-1,member_exclusive-2
+PASS ac1.type_enum                unknown types: []
+PASS ac1.input_fields             missing/empty: []
+PASS ac1.time_window              bad windows: []
+PASS ac1.output_elements          missing: []
+PASS ac1.risk_min3                risks<3: []
+PASS ac1.agenda_15min             non-15-minute blocks: []
+PASS ac1.io_consistent            title/type mismatch: []
+PASS ac1.schema_valid             schema=output.schema.json files=10 invalid=[]
+checks: 16, failed: 0

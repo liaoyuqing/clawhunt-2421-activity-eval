@@ -1,0 +1,29 @@
+{
+  "sample_id": "matchmaking-1",
+  "feature_code": "ops.event_plan",
+  "event_title": "示例供应链有限公司· 供应链资源对接会（第一期）",
+  "type": "matchmaking",
+  "goal": "完成 24 场有效洽谈，现场形成 8 组明确合作意向并分派跟进人",
+  "target_audience": "会员企业采购负责人与区域供应商负责人，单笔合作规模在中等区间",
+  "expected_attendees": 48,
+  "start_at": "2026-12-12T09:30:00+08:00",
+  "end_at": "2026-12-12T12:30:00+08:00",
+  "venue_name": "示例中心 B 座 2 层洽谈区",
+  "capacity": 60,
+  "speakers": [
+    {
+      "name": "徐宁（虚构）",
+      "org": "示例供应链有限公司",
+      "title": "采购负责人",
+      "public": true
+    }
+  ],
+  "constraints": "洽谈只谈合作条件与交付能力，不涉及商务报价；不得现场签约",
+  "past_stats": {
+    "held_times": 2,
+    "avg_attendees": 41,
+    "avg_no_show_rate": 0.22,
+    "notes": "上一场两桌错配，轮次拖后 15 分钟"
+  },
+  "notes": "虚构样例，仅用于离线评测；输出进入 AI 复核队列，不得直接对外发送。"
+}

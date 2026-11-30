@@ -1,0 +1,29 @@
+{
+  "sample_id": "open_class-1",
+  "feature_code": "ops.event_plan",
+  "event_title": "示例智造集团（虚构）· 公开课：内容模板的 6 种用法",
+  "type": "open_class",
+  "goal": "让参训人员在课内完成 4 组模板改写练习，课后一周内各自落地 1 个模板",
+  "target_audience": "会员企业内容运营与市场专员，具备基础写作经验",
+  "expected_attendees": 45,
+  "start_at": "2027-01-07T09:00:00+08:00",
+  "end_at": "2027-01-07T12:00:00+08:00",
+  "venue_name": "示例中心 C 座 5 层公开课教室",
+  "capacity": 60,
+  "speakers": [
+    {
+      "name": "高越（虚构）",
+      "org": "示例智造集团（虚构）",
+      "title": "内容负责人",
+      "public": true
+    }
+  ],
+  "constraints": "课程不涉及任何采购与报价信息；练习材料全部为虚构案例",
+  "past_stats": {
+    "held_times": 5,
+    "avg_attendees": 38,
+    "avg_no_show_rate": 0.2,
+    "notes": "上一场演练分组不均，两组人数相差 6 人"
+  },
+  "notes": "虚构样例，仅用于离线评测；输出进入 AI 复核队列，不得直接对外发送。"
+}

@@ -1,0 +1,24 @@
+{
+  "sample_id": "member_exclusive-2",
+  "feature_code": "ops.event_plan",
+  "event_title": "示例文旅发展有限公司· 会员专享：年度权益发布与体验",
+  "type": "member_exclusive",
+  "goal": "向 50 位会员说明年度权益的 4 项更新，并完成 30 份权益使用意向登记",
+  "target_audience": "会员企业负责人与行政对接人，按会员等级分批邀请",
+  "expected_attendees": 50,
+  "start_at": "2027-01-21T14:00:00+08:00",
+  "end_at": "2027-01-21T18:00:00+08:00",
+  "venue_name": "示例中心 A 座 3 层多功能厅",
+  "capacity": 70,
+  "speakers": [
+    {
+      "name": "沈知（虚构）",
+      "org": "示例会员空间平台运营组（虚构）",
+      "title": "会员运营负责人",
+      "public": true
+    }
+  ],
+  "constraints": "权益说明以平台统一口径为准；不承诺未写入权益清单的内容",
+  "past_stats": null,
+  "notes": "虚构样例，仅用于离线评测；输出进入 AI 复核队列，不得直接对外发送。"
+}

@@ -1,0 +1,24 @@
+{
+  "sample_id": "closed_door-2",
+  "feature_code": "ops.event_plan",
+  "event_title": "示例咨询有限公司· 闭门会：会员权益迭代的取舍",
+  "type": "closed_door",
+  "goal": "输出 3 条权益调整建议与 1 份退出机制草案要点，形成下次会议的输入",
+  "target_audience": "会员企业负责人与会员运营负责人，仅限受邀企业",
+  "expected_attendees": 16,
+  "start_at": "2026-12-22T14:00:00+08:00",
+  "end_at": "2026-12-22T17:00:00+08:00",
+  "venue_name": "示例中心 C 座 5 层闭门会议室",
+  "capacity": 20,
+  "speakers": [
+    {
+      "name": "沈知（虚构）",
+      "org": "示例会员空间平台运营组（虚构）",
+      "title": "会员运营负责人",
+      "public": false
+    }
+  ],
+  "constraints": "闭门讨论，不对外发布任何结论；涉及会员权益的表述以平台口径为准",
+  "past_stats": null,
+  "notes": "虚构样例，仅用于离线评测；输出进入 AI 复核队列，不得直接对外发送。"
+}

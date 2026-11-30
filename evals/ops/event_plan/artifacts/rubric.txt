@@ -1,0 +1,14 @@
+exit: 0
+
+PASS ac2.dimension_count                dimensions found: ['executability', 'fact_safety', 'fit', 'language', 'structure']
+PASS ac2.score_blocks_total             dimension x score example blocks = 25 (expect >= 25)
+PASS ac2.every_dimension_full           per-dimension blocks: {'structure': [1, 2, 3, 4, 5], 'executability': [1, 2, 3, 4, 5], 'fit': [1, 2, 3, 4, 5], 'fact_safety': [1, 2, 3, 4, 5], 'language': [1, 2, 3, 4, 5]}
+PASS ac2.block_triplet                  incomplete blocks: []
+PASS ac2.anchor_2_4                     2/4 anchors missing: []
+PASS ac2.veto_items                     veto names missing verbatim: []
+PASS ac2.veto_count                     veto sections = 4 (expect 4)
+PASS ac2.csv_header                     template header missing: [] (header=['sample_id', 'rater', 'structure', 'executability', 'fit', 'fact_safety', 'language', 'veto_amount', 'veto_fabricated_guest', 'veto_risk_lt_3', 'veto_overreach', 'note'])
+PASS ac2.avg_gate_documented            gate average documented: >= 3.5
+PASS ac2.example_shared_source          all examples anchored to salon-1（示例智造集团（虚构）· 获客方法论沙龙）
+PASS ac2.reference_fragment_in_samples  inputs/salon-1.json exists
+checks: 11, failed: 0

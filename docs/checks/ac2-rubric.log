@@ -1,0 +1,123 @@
+command: python tools/check_rubric.py --rubric --json
+exit: 0
+
+{
+  "checks": [
+    {
+      "check": "ac2.dimension_count",
+      "ok": true,
+      "detail": "dimensions found: ['executability', 'fact_safety', 'fit', 'language', 'structure']"
+    },
+    {
+      "check": "ac2.score_blocks_total",
+      "ok": true,
+      "detail": "dimension x score example blocks = 25 (expect >= 25)"
+    },
+    {
+      "check": "ac2.every_dimension_full",
+      "ok": true,
+      "detail": "per-dimension blocks: {'structure': [1, 2, 3, 4, 5], 'executability': [1, 2, 3, 4, 5], 'fit': [1, 2, 3, 4, 5], 'fact_safety': [1, 2, 3, 4, 5], 'language': [1, 2, 3, 4, 5]}"
+    },
+    {
+      "check": "ac2.block_triplet",
+      "ok": true,
+      "detail": "incomplete blocks: []"
+    },
+    {
+      "check": "ac2.anchor_2_4",
+      "ok": true,
+      "detail": "2/4 anchors missing: []"
+    },
+    {
+      "check": "ac2.veto_items",
+      "ok": true,
+      "detail": "veto names missing verbatim: []"
+    },
+    {
+      "check": "ac2.veto_count",
+      "ok": true,
+      "detail": "veto sections = 4 (expect 4)"
+    },
+    {
+      "check": "ac2.csv_header",
+      "ok": true,
+      "detail": "template header missing: [] (header=['sample_id', 'rater', 'structure', 'executability', 'fit', 'fact_safety', 'language', 'veto_amount', 'veto_fabricated_guest', 'veto_risk_lt_3', 'veto_overreach', 'note'])"
+    },
+    {
+      "check": "ac2.avg_gate_documented",
+      "ok": true,
+      "detail": "gate average documented: >= 3.5"
+    },
+    {
+      "check": "ac2.example_shared_source",
+      "ok": true,
+      "detail": "all examples anchored to salon-1（示例智造集团（虚构）· 获客方法论沙龙）"
+    },
+    {
+      "check": "ac2.reference_fragment_in_samples",
+      "ok": true,
+      "detail": "inputs/salon-1.json exists"
+    },
+    {
+      "check": "ac3.mean.structure",
+      "ok": true,
+      "detail": "dim mean structure = 4.150 present"
+    },
+    {
+      "check": "ac3.mean.executability",
+      "ok": true,
+      "detail": "dim mean executability = 3.850 present"
+    },
+    {
+      "check": "ac3.mean.fit",
+      "ok": true,
+      "detail": "dim mean fit = 3.950 present"
+    },
+    {
+      "check": "ac3.mean.fact_safety",
+      "ok": true,
+      "detail": "dim mean fact_safety = 4.200 present"
+    },
+    {
+      "check": "ac3.mean.language",
+      "ok": true,
+      "detail": "dim mean language = 4.150 present"
+    },
+    {
+      "check": "ac3.veto_count",
+      "ok": true,
+      "detail": "veto count 0 present"
+    },
+    {
+      "check": "ac3.gap_denominator",
+      "ok": true,
+      "detail": "gap denominator = 50 (expect 50 = 10 samples x 5 dimensions)"
+    },
+    {
+      "check": "ac3.gap_ratio",
+      "ok": true,
+      "detail": "gap ratio 92.00% present"
+    },
+    {
+      "check": "ac3.gate_line",
+      "ok": true,
+      "detail": "gate line PASS present"
+    },
+    {
+      "check": "ac3.threshold_text",
+      "ok": true,
+      "detail": "threshold sentence present"
+    },
+    {
+      "check": "ac3.per_sample_rows",
+      "ok": true,
+      "detail": "all 10 sample ids listed"
+    },
+    {
+      "check": "ac3.missing_rater_raises",
+      "ok": true,
+      "detail": "raised ScoreError: sample salon-2 has no score from rater2 (refuse to skip silently)"
+    }
+  ],
+  "failed": 0
+}
