@@ -122,8 +122,9 @@ def render(agg):
     out.append("## 4. 两人分差不超过 1 分的比例")
     out.append("")
     out.append("- 一致单元数：%d / %d" % (agg["gap_pass"], agg["gap_total"]))
-    out.append("- 比例：**%s**（= %d / %d，分母为维度-样本单元数 %d）" % (
-        "%.2f%%" % (agg["gap_ratio"] * 100), agg["gap_pass"], agg["gap_total"], agg["gap_total"]))
+    out.append("- 比例：**%s**（= %d / %d，分母为维度-样本单元数 %d）%s" % (
+        "%.2f%%" % (agg["gap_ratio"] * 100), agg["gap_pass"], agg["gap_total"], agg["gap_total"],
+        "（构造演示值）" if demo else ""))
     if demo:
         out.append("- 该比例是**构造演示值**：两份 CSV 由同一张演示表生成，不是两名评分人各自打分后的实际一致率。")
     out.append("")

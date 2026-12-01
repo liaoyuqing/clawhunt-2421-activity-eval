@@ -43,20 +43,23 @@ def main(argv=None):
     ap.add_argument("--json", action="store_true")
     args = ap.parse_args(argv)
     snap = snapshot()
+    demo = snap["score_source"] == report.DEMO_SOURCE
+    # 演示分数下每一个数字都带上「构造演示值」标记，避免被单独摘出来当成实测结果。
+    tag = "  [构造演示值]" if demo else ""
     if args.json:
         print(json.dumps(snap, ensure_ascii=False, indent=2))
         return 0
-    print("samples=%d raters=%d cells=%d" % (snap["samples"], snap["raters"], snap["gap_total"]))
+    print("samples=%d raters=%d cells=%d%s" % (snap["samples"], snap["raters"], snap["gap_total"], tag))
     for code in rubric.DIM_CODES:
-        print("mean.%-14s %.3f (gate >= %.1f: %s)" % (
+        print("mean.%-14s %.3f (gate >= %.1f: %s)%s" % (
             code, snap["dim_means"][code], snap["thresholds"]["avg_min"],
-            "ok" if snap["dim_means"][code] >= snap["thresholds"]["avg_min"] else "below"))
-    print("mean.overall      %.3f" % snap["overall_mean"])
-    print("veto_count        %d (max %d)" % (snap["veto_count"], snap["thresholds"]["veto_max"]))
-    print("gap_ratio         %d/%d = %.2f%%" % (
-        snap["gap_pass"], snap["gap_total"], snap["gap_ratio"] * 100))
-    print("gate              %s" % snap["gate"])
-    if snap["score_source"] == report.DEMO_SOURCE:
+            "ok" if snap["dim_means"][code] >= snap["thresholds"]["avg_min"] else "below", tag))
+    print("mean.overall      %.3f%s" % (snap["overall_mean"], tag))
+    print("veto_count        %d (max %d)%s" % (snap["veto_count"], snap["thresholds"]["veto_max"], tag))
+    print("gap_ratio         %d/%d = %.2f%%%s" % (
+        snap["gap_pass"], snap["gap_total"], snap["gap_ratio"] * 100, tag))
+    print("gate              %s%s" % (snap["gate"], tag))
+    if demo:
         print("score_source      DEMO (构造演示值，非两名独立评分人的实测打分)")
     else:
         print("score_source      EXTERNAL (scores/*.csv 已由人工填写，无 DEMO 标记)")

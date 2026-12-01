@@ -22,14 +22,14 @@ checks: 13, failed: 0
 
 command: python tools/score_report.py
 
-samples=10 raters=2 cells=50
-mean.structure      4.150 (gate >= 3.5: ok)
-mean.executability  3.850 (gate >= 3.5: ok)
-mean.fit            3.950 (gate >= 3.5: ok)
-mean.fact_safety    4.200 (gate >= 3.5: ok)
-mean.language       4.150 (gate >= 3.5: ok)
-mean.overall      4.060
-veto_count        0 (max 0)
-gap_ratio         46/50 = 92.00%
-gate              PASS
+samples=10 raters=2 cells=50  [构造演示值]
+mean.structure      4.150 (gate >= 3.5: ok)  [构造演示值]
+mean.executability  3.850 (gate >= 3.5: ok)  [构造演示值]
+mean.fit            3.950 (gate >= 3.5: ok)  [构造演示值]
+mean.fact_safety    4.200 (gate >= 3.5: ok)  [构造演示值]
+mean.language       4.150 (gate >= 3.5: ok)  [构造演示值]
+mean.overall      4.060  [构造演示值]
+veto_count        0 (max 0)  [构造演示值]
+gap_ratio         46/50 = 92.00%  [构造演示值]
+gate              PASS  [构造演示值]
 score_source      DEMO (构造演示值，非两名独立评分人的实测打分)

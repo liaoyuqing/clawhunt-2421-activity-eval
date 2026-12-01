@@ -43,4 +43,4 @@ AC3|score_source|分数来源如实标注：构造演示值 / 人工评分|DEMO�
 AC4|files_scanned|扫描 20 个文件（10 输入 + 10 输出）|20|docs/checks/ac4-fiction.log
 AC4|violations|violations = 0|0|docs/checks/ac4-fiction.log
 AC4|negative_control|反例必须被扫出 >= 1 条违规（证明检查会变红）|9 条（amount,brand,email,overreach,person_unmarked,phone）|docs/checks/ac4-fiction.log
-AC1-AC4|pytest|全部用例通过，退出码 0|============================= 35 passed in 0.44s ==============================，exit=0|docs/checks/pytest.log
+AC1-AC4|pytest|全部用例通过，退出码 0|============================= 35 passed in 0.34s ==============================，exit=0|docs/checks/pytest.log
