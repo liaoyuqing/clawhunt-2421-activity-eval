@@ -117,7 +117,7 @@ def write_scores():
     os.makedirs(out, exist_ok=True)
     for rater in ("rater1", "rater2"):
         with open(os.path.join(out, rater + ".csv"), "w", encoding="utf-8", newline="") as fh:
-            writer = csv.writer(fh)
+            writer = csv.writer(fh, lineterminator="\n")
             writer.writerow(SCORE_COLUMNS)
             for s in SAMPLES:
                 sid = s["sample_id"]
@@ -128,7 +128,7 @@ def write_scores():
                     row.append("按 rubric.md 对应档位判定要点与示例打分")
                 writer.writerow(row)
     with open(os.path.join(BASE, "scores-template.csv"), "w", encoding="utf-8", newline="") as fh:
-        writer = csv.writer(fh)
+        writer = csv.writer(fh, lineterminator="\n")
         writer.writerow(SCORE_COLUMNS)
         for rater in ("rater1", "rater2"):
             for s in SAMPLES:
