@@ -119,8 +119,8 @@ def check_summary(base=BASE):
     agg = report.compute_from_csv(base)
     source = report.detect_score_source(base)
     demo = source == report.DEMO_SOURCE
-    # 演示分数不是实测一致率，证据行必须写明「构造演示值」。
-    tag = "（构造演示值）" if demo else ""
+    # 演示分数不是实测一致率，证据行必须写明来源；AI 评审分数同样要写明是复算值。
+    tag = "（构造演示值）" if demo else "（AI 评审员复算值）" if source == report.AI_REVIEW_SOURCE else ""
 
     for code in rubric.DIM_CODES:
         value = "%.3f" % agg["dim_means"][code]
@@ -138,16 +138,25 @@ def check_summary(base=BASE):
     add("ac3.per_sample_rows", all(sid in text for sid in [r["sample_id"] for r in agg["per_sample"]]),
         "all 10 sample ids listed")
 
-    # 分数来源必须与报告的措辞一致：演示分数要说成构造演示值，实测分数不得带 DEMO 标记。
+    # 分数来源必须与报告的措辞一致：
+    # DEMO 要说成构造演示值并写明尚未完成；AI_REVIEW 要说成两个独立 AI 评审员、非人类评分人；
+    # HUMAN 的口径段不得带 DEMO / AI_REVIEW 标记。
     if source == report.DEMO_SOURCE:
         missing_demo = [kw for kw in ("构造演示值", "尚未完成", "如何补做真实双人评分", "DEMO")
                         if kw not in text]
         add("ac3.demo_disclosure", not missing_demo,
             "DEMO scores: summary.md discloses 构造演示值 / 尚未完成 / 补做步骤 (missing=%s)"
             % missing_demo)
+    elif source == report.AI_REVIEW_SOURCE:
+        missing_ai = [kw for kw in ("两个独立 AI 评审员", "不是人类评分人", "AI_REVIEW", "如何换成人类评分人")
+                      if kw not in text]
+        add("ac3.demo_disclosure", not missing_ai,
+            "AI_REVIEW scores: summary.md discloses 两个独立 AI 评审员 / 非人类评分人 / 换人类步骤 (missing=%s)"
+            % missing_ai)
     else:
-        add("ac3.demo_disclosure", "DEMO" not in text.split("## 8.")[0],
-            "real scores: summary.md carries no DEMO marker")
+        add("ac3.demo_disclosure",
+            "DEMO" not in text.split("## 8.")[0] and "AI_REVIEW" not in text.split("## 8.")[0],
+            "human scores: summary.md 口径段 carries no DEMO / AI_REVIEW marker")
     return results
 
 

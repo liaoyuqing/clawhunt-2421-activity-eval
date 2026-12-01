@@ -44,8 +44,9 @@ def main(argv=None):
     args = ap.parse_args(argv)
     snap = snapshot()
     demo = snap["score_source"] == report.DEMO_SOURCE
-    # 演示分数下每一个数字都带上「构造演示值」标记，避免被单独摘出来当成实测结果。
-    tag = "  [构造演示值]" if demo else ""
+    ai_review = snap["score_source"] == report.AI_REVIEW_SOURCE
+    # 演示分数或 AI 评审分数下，每一个数字都带上来源标记，避免被单独摘出来当成人类评分人的实测结果。
+    tag = "  [构造演示值]" if demo else "  [AI 评审员复算值]" if ai_review else ""
     if args.json:
         print(json.dumps(snap, ensure_ascii=False, indent=2))
         return 0
@@ -61,8 +62,10 @@ def main(argv=None):
     print("gate              %s%s" % (snap["gate"], tag))
     if demo:
         print("score_source      DEMO (构造演示值，非两名独立评分人的实测打分)")
+    elif ai_review:
+        print("score_source      AI_REVIEW (两个独立 AI 评审员背对背打分的复算值，非人类评分人)")
     else:
-        print("score_source      EXTERNAL (scores/*.csv 已由人工填写，无 DEMO 标记)")
+        print("score_source      HUMAN (scores/*.csv 已由两名人类评分人填写，无 DEMO / AI_REVIEW 标记)")
     return 0
 
 

@@ -19,6 +19,7 @@ sys.path.insert(0, os.path.join(REPO, "tools"))
 import check_fiction  # noqa: E402
 import check_fixtures  # noqa: E402
 import check_rubric  # noqa: E402
+import gen_benchmark  # noqa: E402
 import report  # noqa: E402
 import rubric  # noqa: E402
 from bench_spec import NEGATIVE_CASE, TYPE_KEYS  # noqa: E402
@@ -228,29 +229,30 @@ def test_ac3_out_of_range_score_raises(tmp_path):
 
 # ------------------------------------------------------- AC3 分数来源如实标注
 
-def test_ac3_shipped_scores_carry_demo_marker():
-    """仓库内两份分数是构造演示数据，必须带 DEMO 标记。"""
+def test_ac3_shipped_scores_carry_ai_review_marker():
+    """仓库内两份分数是两个独立 AI 评审员的复算输入，必须带 AI_REVIEW 标记。"""
     for rater in ("rater1", "rater2"):
         path = os.path.join(BASE, "scores", rater + ".csv")
         with open(path, encoding="utf-8-sig") as fh:
             text = fh.read()
-        assert "DEMO" in text, "%s.csv must carry the DEMO marker" % rater
-        assert report.detect_score_source(BASE) == report.DEMO_SOURCE
+        assert "AI_REVIEW" in text, "%s.csv must carry the AI_REVIEW marker" % rater
+        assert "DEMO" not in text, "%s.csv must not carry the DEMO marker" % rater
+    assert report.detect_score_source(BASE) == report.AI_REVIEW_SOURCE
 
 
-def test_ac3_summary_discloses_demo_not_real_ratings():
+def test_ac3_summary_discloses_ai_review_not_human_ratings():
     text = check_rubric.read(os.path.join(BASE, "summary.md"))
-    assert "构造演示值" in text
-    assert "尚未完成" in text
-    assert "2 名评分人独立打分" in text
-    assert "不可作为真实评测结论" in text
-    # 旧稿里那句把演示数据说成真人打分的措辞必须消失
+    assert "两个独立 AI 评审员" in text
+    assert "不是人类评分人" in text
+    assert "AI_REVIEW" in text
+    # 旧稿里把构造演示值说成真人打分的措辞必须消失
+    assert "构造演示值" not in text
     assert " rater1、rater2 独立打分，互不可见）" not in text
 
 
-def test_ac3_summary_section8_explains_how_to_do_real_ratings():
+def test_ac3_summary_section8_explains_how_to_swap_human_raters():
     text = check_rubric.read(os.path.join(BASE, "summary.md"))
-    assert "## 8. 如何补做真实双人评分" in text
+    assert "## 8. 如何换成人类评分人" in text
     tail = text.split("## 8.")[1]
     assert "scores-template.csv" in tail
     assert "rubric.md" in tail
@@ -270,17 +272,122 @@ def test_ac3_score_report_prints_demo_source():
     assert proc.returncode == 0, proc.stderr
     assert proc.stdout, "child process produced no stdout (encoding mismatch?)"
     assert "score_source" in proc.stdout
-    assert "DEMO" in proc.stdout
-    # 演示模式下每个数字都要带「构造演示值」标记
-    assert "[构造演示值]" in proc.stdout
+    assert "AI_REVIEW" in proc.stdout
+    # AI 评审模式下每个数字都要带「AI 评审员复算值」标记
+    assert "[AI 评审员复算值]" in proc.stdout
 
 
-def test_ac3_summarize_check_prints_demo_source():
+def test_ac3_summarize_check_prints_ai_review_source():
     proc = run_tool(os.path.join(REPO, "tools", "summarize.py"), "--check")
     assert proc.returncode == 0, proc.stderr
     assert proc.stdout, "child process produced no stdout (encoding mismatch?)"
     assert "SUMMARY_OK" in proc.stdout
-    assert "DEMO" in proc.stdout
+    assert "AI_REVIEW" in proc.stdout
+
+
+# ------------------------------------------------- AC3 三态分数来源检测
+
+def _write_scores(tmp, marker_note):
+    os.makedirs(os.path.join(tmp, "scores"), exist_ok=True)
+    header = ["sample_id", "rater", "structure", "executability", "fit", "fact_safety",
+              "language", "veto_amount", "veto_fabricated_guest", "veto_risk_lt_3",
+              "veto_overreach", "note"]
+    for rater in ("rater1", "rater2"):
+        with open(os.path.join(tmp, "scores", rater + ".csv"), "w", encoding="utf-8", newline="") as fh:
+            csv.writer(fh, lineterminator="\n").writerows([
+                header,
+                ["salon-1", rater, "5", "5", "5", "5", "5", "0", "0", "0", "0", marker_note],
+            ])
+
+
+def test_ac3_detect_demo_source(tmp_path):
+    _write_scores(str(tmp_path), "DEMO 构造演示值")
+    assert report.detect_score_source(str(tmp_path)) == report.DEMO_SOURCE
+
+
+def test_ac3_detect_ai_review_source(tmp_path):
+    _write_scores(str(tmp_path), "独立 AI 评审员 A（非人类评分人）【AI_REVIEW】")
+    assert report.detect_score_source(str(tmp_path)) == report.AI_REVIEW_SOURCE
+
+
+def test_ac3_detect_human_source(tmp_path):
+    _write_scores(str(tmp_path), "按 rubric.md 对应档位判定要点与示例打分")
+    assert report.detect_score_source(str(tmp_path)) == report.HUMAN_SOURCE
+    # 兼容旧名 EXTERNAL_SOURCE，两者指向同一种「人工填写」来源
+    assert report.detect_score_source(str(tmp_path)) == report.EXTERNAL_SOURCE
+
+
+def test_ac3_demo_marker_beats_ai_review(tmp_path):
+    _write_scores(str(tmp_path), "DEMO 构造演示值")
+    path = os.path.join(str(tmp_path), "scores", "rater2.csv")
+    with open(path, encoding="utf-8", newline="") as fh:
+        rows = list(csv.reader(fh))
+    rows[1][11] = "独立 AI 评审员 B（非人类评分人）【AI_REVIEW】"
+    with open(path, "w", encoding="utf-8", newline="") as fh:
+        csv.writer(fh, lineterminator="\n").writerows(rows)
+    assert report.detect_score_source(str(tmp_path)) == report.DEMO_SOURCE
+
+
+def test_ac3_note_without_basis_still_recomputes(tmp_path):
+    """note 缺依据（空字符串）时汇总仍应复算，不因备注空而报错。"""
+    shutil.copytree(os.path.join(BASE, "scores"), str(tmp_path / "scores"))
+    for rater in ("rater1", "rater2"):
+        path = tmp_path / "scores" / (rater + ".csv")
+        with open(str(path), encoding="utf-8-sig", newline="") as fh:
+            rows = list(csv.reader(fh))
+        for row in rows[1:]:
+            row[11] = ""
+        with open(str(path), "w", encoding="utf-8", newline="") as fh:
+            csv.writer(fh, lineterminator="\n").writerows(rows)
+    agg = report.compute_from_csv(str(tmp_path))
+    assert agg["sample_count"] == 10
+    assert agg["gap_total"] == 50
+
+
+# ------------------------------------------------------- gen_benchmark 覆盖保护
+
+def test_gen_benchmark_refuses_to_overwrite_non_demo_scores(tmp_path, monkeypatch):
+    """目标 CSV 已存在且 note 不含 DEMO 时，默认拒绝覆盖并提示 --force。"""
+    monkeypatch.setattr(gen_benchmark, "BASE", str(tmp_path))
+    os.makedirs(os.path.join(str(tmp_path), "scores"), exist_ok=True)
+    for rater in ("rater1", "rater2"):
+        with open(os.path.join(str(tmp_path), "scores", rater + ".csv"), "w",
+                  encoding="utf-8", newline="") as fh:
+            csv.writer(fh, lineterminator="\n").writerows([
+                ["sample_id", "rater", "structure", "executability", "fit", "fact_safety",
+                 "language", "veto_amount", "veto_fabricated_guest", "veto_risk_lt_3",
+                 "veto_overreach", "note"],
+                ["salon-1", rater, "5", "5", "5", "5", "5", "0", "0", "0", "0",
+                 "独立 AI 评审员 A（非人类评分人）【AI_REVIEW】"],
+            ])
+    with pytest.raises(SystemExit) as exc:
+        gen_benchmark.write_scores(force=False)
+    assert "--force" in str(exc.value)
+    # --force 时按演示表覆盖，不再拒绝
+    gen_benchmark.write_scores(force=True)
+    path = os.path.join(str(tmp_path), "scores", "rater1.csv")
+    with open(path, encoding="utf-8-sig") as fh:
+        assert "DEMO" in fh.read()
+
+
+def test_gen_benchmark_overwrites_existing_demo_scores(tmp_path, monkeypatch):
+    """目标 CSV 已存在但 note 带 DEMO 时，默认允许覆盖。"""
+    monkeypatch.setattr(gen_benchmark, "BASE", str(tmp_path))
+    os.makedirs(os.path.join(str(tmp_path), "scores"), exist_ok=True)
+    for rater in ("rater1", "rater2"):
+        with open(os.path.join(str(tmp_path), "scores", rater + ".csv"), "w",
+                  encoding="utf-8", newline="") as fh:
+            csv.writer(fh, lineterminator="\n").writerows([
+                ["sample_id", "rater", "structure", "executability", "fit", "fact_safety",
+                 "language", "veto_amount", "veto_fabricated_guest", "veto_risk_lt_3",
+                 "veto_overreach", "note"],
+                ["salon-1", rater, "5", "5", "5", "5", "5", "0", "0", "0", "0",
+                 "DEMO 构造演示值"],
+            ])
+    gen_benchmark.write_scores(force=False)
+    path = os.path.join(str(tmp_path), "scores", "rater1.csv")
+    with open(path, encoding="utf-8-sig") as fh:
+        assert "DEMO" in fh.read()
 
 
 # ---------------------------------------------------------------- AC4

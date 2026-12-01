@@ -61,32 +61,32 @@ exit: 0
     {
       "check": "ac3.mean.structure",
       "ok": true,
-      "detail": "dim mean structure = 4.150 present（构造演示值）"
+      "detail": "dim mean structure = 5.000 present（AI 评审员复算值）"
     },
     {
       "check": "ac3.mean.executability",
       "ok": true,
-      "detail": "dim mean executability = 3.850 present（构造演示值）"
+      "detail": "dim mean executability = 3.800 present（AI 评审员复算值）"
     },
     {
       "check": "ac3.mean.fit",
       "ok": true,
-      "detail": "dim mean fit = 3.950 present（构造演示值）"
+      "detail": "dim mean fit = 4.000 present（AI 评审员复算值）"
     },
     {
       "check": "ac3.mean.fact_safety",
       "ok": true,
-      "detail": "dim mean fact_safety = 4.200 present（构造演示值）"
+      "detail": "dim mean fact_safety = 4.800 present（AI 评审员复算值）"
     },
     {
       "check": "ac3.mean.language",
       "ok": true,
-      "detail": "dim mean language = 4.150 present（构造演示值）"
+      "detail": "dim mean language = 4.850 present（AI 评审员复算值）"
     },
     {
       "check": "ac3.veto_count",
       "ok": true,
-      "detail": "veto count 0 present（构造演示值）"
+      "detail": "veto count 0 present（AI 评审员复算值）"
     },
     {
       "check": "ac3.gap_denominator",
@@ -96,12 +96,12 @@ exit: 0
     {
       "check": "ac3.gap_ratio",
       "ok": true,
-      "detail": "gap ratio 92.00% present（构造演示值）"
+      "detail": "gap ratio 96.00% present（AI 评审员复算值）"
     },
     {
       "check": "ac3.gate_line",
       "ok": true,
-      "detail": "gate line PASS present（构造演示值）"
+      "detail": "gate line PASS present（AI 评审员复算值）"
     },
     {
       "check": "ac3.threshold_text",
@@ -116,7 +116,7 @@ exit: 0
     {
       "check": "ac3.demo_disclosure",
       "ok": true,
-      "detail": "DEMO scores: summary.md discloses 构造演示值 / 尚未完成 / 补做步骤 (missing=[])"
+      "detail": "AI_REVIEW scores: summary.md discloses 两个独立 AI 评审员 / 非人类评分人 / 换人类步骤 (missing=[])"
     },
     {
       "check": "ac3.missing_rater_raises",

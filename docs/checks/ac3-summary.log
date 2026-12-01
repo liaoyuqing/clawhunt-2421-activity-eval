@@ -1,35 +1,35 @@
 command: python tools/summarize.py --check
 exit: 0
 SUMMARY_OK: E:\AI接单\Clawhunt\delivery\work\2421\repo\evals\ops\event_plan\summary.md matches CSV recomputation
-DEMO: score source is DEMO — 构造演示值，非两名独立评分人实测打分
+AI_REVIEW: score source is AI_REVIEW — 两个独立 AI 评审员复算值，非人类评分人
 
 command: python tools/check_rubric.py --summary
 
-PASS ac3.mean.structure                 dim mean structure = 4.150 present（构造演示值）
-PASS ac3.mean.executability             dim mean executability = 3.850 present（构造演示值）
-PASS ac3.mean.fit                       dim mean fit = 3.950 present（构造演示值）
-PASS ac3.mean.fact_safety               dim mean fact_safety = 4.200 present（构造演示值）
-PASS ac3.mean.language                  dim mean language = 4.150 present（构造演示值）
-PASS ac3.veto_count                     veto count 0 present（构造演示值）
+PASS ac3.mean.structure                 dim mean structure = 5.000 present（AI 评审员复算值）
+PASS ac3.mean.executability             dim mean executability = 3.800 present（AI 评审员复算值）
+PASS ac3.mean.fit                       dim mean fit = 4.000 present（AI 评审员复算值）
+PASS ac3.mean.fact_safety               dim mean fact_safety = 4.800 present（AI 评审员复算值）
+PASS ac3.mean.language                  dim mean language = 4.850 present（AI 评审员复算值）
+PASS ac3.veto_count                     veto count 0 present（AI 评审员复算值）
 PASS ac3.gap_denominator                gap denominator = 50 (expect 50 = 10 samples x 5 dimensions)
-PASS ac3.gap_ratio                      gap ratio 92.00% present（构造演示值）
-PASS ac3.gate_line                      gate line PASS present（构造演示值）
+PASS ac3.gap_ratio                      gap ratio 96.00% present（AI 评审员复算值）
+PASS ac3.gate_line                      gate line PASS present（AI 评审员复算值）
 PASS ac3.threshold_text                 threshold sentence present
 PASS ac3.per_sample_rows                all 10 sample ids listed
-PASS ac3.demo_disclosure                DEMO scores: summary.md discloses 构造演示值 / 尚未完成 / 补做步骤 (missing=[])
+PASS ac3.demo_disclosure                AI_REVIEW scores: summary.md discloses 两个独立 AI 评审员 / 非人类评分人 / 换人类步骤 (missing=[])
 PASS ac3.missing_rater_raises           raised ScoreError: sample salon-2 has no score from rater2 (refuse to skip silently)
 checks: 13, failed: 0
 
 command: python tools/score_report.py
 
-samples=10 raters=2 cells=50  [构造演示值]
-mean.structure      4.150 (gate >= 3.5: ok)  [构造演示值]
-mean.executability  3.850 (gate >= 3.5: ok)  [构造演示值]
-mean.fit            3.950 (gate >= 3.5: ok)  [构造演示值]
-mean.fact_safety    4.200 (gate >= 3.5: ok)  [构造演示值]
-mean.language       4.150 (gate >= 3.5: ok)  [构造演示值]
-mean.overall      4.060  [构造演示值]
-veto_count        0 (max 0)  [构造演示值]
-gap_ratio         46/50 = 92.00%  [构造演示值]
-gate              PASS  [构造演示值]
-score_source      DEMO (构造演示值，非两名独立评分人的实测打分)
+samples=10 raters=2 cells=50  [AI 评审员复算值]
+mean.structure      5.000 (gate >= 3.5: ok)  [AI 评审员复算值]
+mean.executability  3.800 (gate >= 3.5: ok)  [AI 评审员复算值]
+mean.fit            4.000 (gate >= 3.5: ok)  [AI 评审员复算值]
+mean.fact_safety    4.800 (gate >= 3.5: ok)  [AI 评审员复算值]
+mean.language       4.850 (gate >= 3.5: ok)  [AI 评审员复算值]
+mean.overall      4.490  [AI 评审员复算值]
+veto_count        0 (max 0)  [AI 评审员复算值]
+gap_ratio         48/50 = 96.00%  [AI 评审员复算值]
+gate              PASS  [AI 评审员复算值]
+score_source      AI_REVIEW (两个独立 AI 评审员背对背打分的复算值，非人类评分人)

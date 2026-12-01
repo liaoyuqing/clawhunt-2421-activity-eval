@@ -24,6 +24,11 @@ IMPORTANT — the score tables written by this script are DEMO data, not measure
     DEMO_SCORES=True marks this mode: every generated score row carries the DEMO
     marker in its note column, so any recomputation from these CSVs prints a DEMO
     banner and can never be mistaken for a real evaluation result.
+
+    Guard: this script will not overwrite an existing scores/rater*.csv whose note
+    column carries no DEMO marker (i.e. a real AI_REVIEW or human CSV) unless it is
+    explicitly run with --force. That keeps a real rating round from being replaced
+    by the demonstration table by accident.
 """
 import csv
 import os
@@ -112,11 +117,28 @@ def write_json(path, doc):
         fh.write(gateway_stub.dumps(doc))
 
 
-def write_scores():
+def _existing_notes(path):
+    """Return the note-column values of an existing score CSV (or [] when unreadable)."""
+    try:
+        with open(path, encoding="utf-8-sig", newline="") as fh:
+            return [row.get("note", "") for row in csv.DictReader(fh)]
+    except OSError:
+        return []
+
+
+def write_scores(force=False):
     out = os.path.join(BASE, "scores")
     os.makedirs(out, exist_ok=True)
     for rater in ("rater1", "rater2"):
-        with open(os.path.join(out, rater + ".csv"), "w", encoding="utf-8", newline="") as fh:
+        path = os.path.join(out, rater + ".csv")
+        if not force and os.path.exists(path):
+            notes = _existing_notes(path)
+            if notes and not any(DEMO_MARKER in note for note in notes):
+                raise SystemExit(
+                    "REFUSE: %s already exists and its note column carries no %s marker.\n"
+                    "Re-run with --force to overwrite it with the DEMO demonstration table."
+                    % (path, DEMO_MARKER))
+        with open(path, "w", encoding="utf-8", newline="") as fh:
             writer = csv.writer(fh, lineterminator="\n")
             writer.writerow(SCORE_COLUMNS)
             for s in SAMPLES:
@@ -135,7 +157,13 @@ def write_scores():
                 writer.writerow([s["sample_id"], rater] + [""] * (len(SCORE_COLUMNS) - 2))
 
 
-def main():
+def main(argv=None):
+    import argparse
+    ap = argparse.ArgumentParser(
+        description="generate inputs/outputs/fixtures and the DEMO score CSVs")
+    ap.add_argument("--force", action="store_true",
+                    help="overwrite existing score CSVs even when they carry no DEMO marker")
+    args = ap.parse_args(argv)
     for sub in ("inputs", "outputs"):
         os.makedirs(os.path.join(BASE, sub), exist_ok=True)
     for s in SAMPLES:
@@ -144,7 +172,7 @@ def main():
         payload["sample_id"] = s["sample_id"]
         write_json(os.path.join(BASE, "outputs", s["sample_id"] + ".json"),
                    gateway_stub.generate(payload))
-    write_scores()
+    write_scores(force=args.force)
     fixtures = os.path.join(BASE, "fixtures")
     os.makedirs(fixtures, exist_ok=True)
     write_json(os.path.join(fixtures, "negative-salon-1.json"), NEGATIVE_CASE)

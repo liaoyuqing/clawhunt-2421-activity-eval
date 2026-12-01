@@ -1,11 +1,11 @@
 sample_id,rater,structure,executability,fit,fact_safety,language,veto_amount,veto_fabricated_guest,veto_risk_lt_3,veto_overreach,note
-salon-1,rater2,5,4,4,5,4,0,0,0,0,DEMO 构造演示值：非两名独立评分人实测打分，仅用于演示汇总管线
-salon-2,rater2,4,4,3,4,3,0,0,0,0,DEMO 构造演示值：非两名独立评分人实测打分，仅用于演示汇总管线
-matchmaking-1,rater2,4,5,2,4,4,0,0,0,0,DEMO 构造演示值：非两名独立评分人实测打分，仅用于演示汇总管线
-matchmaking-2,rater2,4,3,4,4,4,0,0,0,0,DEMO 构造演示值：非两名独立评分人实测打分，仅用于演示汇总管线
-closed_door-1,rater2,4,4,4,5,4,0,0,0,0,DEMO 构造演示值：非两名独立评分人实测打分，仅用于演示汇总管线
-closed_door-2,rater2,2,3,4,4,3,0,0,0,0,DEMO 构造演示值：非两名独立评分人实测打分，仅用于演示汇总管线
-open_class-1,rater2,4,4,5,4,4,0,0,0,0,DEMO 构造演示值：非两名独立评分人实测打分，仅用于演示汇总管线
-open_class-2,rater2,4,4,3,4,5,0,0,0,0,DEMO 构造演示值：非两名独立评分人实测打分，仅用于演示汇总管线
-member_exclusive-1,rater2,4,2,4,4,4,0,0,0,0,DEMO 构造演示值：非两名独立评分人实测打分，仅用于演示汇总管线
-member_exclusive-2,rater2,5,4,4,4,4,0,0,0,0,DEMO 构造演示值：非两名独立评分人实测打分，仅用于演示汇总管线
+salon-1,ai-reviewer-b,5,5,5,5,5,0,0,0,0,独立 AI 评审员 B（非人类评分人）【AI_REVIEW】｜议程 6 段合计 180 分钟与 14:00-17:00 自洽，roles 7 岗到责，materials 6 项无价格，promotion 7 节点（T-14 至 T+1），risks 4 条带应对；「按行业分 3 桌，每桌不超过 14 人」对齐 40 人与 50 容量；全文「计划/邀请」口径，无「已」。
+salon-2,ai-reviewer-b,5,4,5,5,5,0,0,0,0,独立 AI 评审员 B（非人类评分人）【AI_REVIEW】｜五要素齐全、180 分钟自洽、7 岗无兼职、风险 4 条带应对。但 goal「现场完成 10 次一对一回访登记」在 agenda 无对应环节与时长，仅「自由交流与需求卡回收」按行业分 3 桌集体交流，executability 记 4；其余达标。
+matchmaking-1,ai-reviewer-b,5,3,4,5,5,0,0,0,0,独立 AI 评审员 B（非人类评分人）【AI_REVIEW】｜「共 12 组配对…轮换 3 次」×2 轮 = 72 场，与 goal 24 场不符；48 人到场仅 12 桌 24 座，半数无位，轮次与人数算不过来，executability 记 3。6 段 180 分钟自洽、风险 4 条带应对、无金额无编造。
+matchmaking-2,ai-reviewer-b,5,3,4,5,5,0,0,0,0,独立 AI 评审员 B（非人类评分人）【AI_REVIEW】｜「共 9 组配对…轮换 3 次」×2 轮 = 54 场，与 goal 20 场不符；36 人到场仅 9 桌 18 座，座位不足，executability 记 3。其余同模板：180 分钟自洽、风险 4 条带应对、无金额。
+closed_door-1,ai-reviewer-b,5,3,3,3,5,0,0,0,0,独立 AI 评审员 B（非人类评分人）【AI_REVIEW】｜「每人 4 分钟」×18 人 = 72 分钟，议题一段仅 45 分钟，executability 3。闭门会却排 T-14 公众号预告、T-10 开放报名、T-7 公布嘉宾（罗平 public:false），fit 3。materials「录音设备（经同意）」与输入「全程不录音」冲突，fact 3。
+closed_door-2,ai-reviewer-b,5,3,3,3,5,0,0,0,0,独立 AI 评审员 B（非人类评分人）【AI_REVIEW】｜「每人 4 分钟」×16 人 = 64 分钟，议题一段仅 45 分钟，executability 3。闭门会仍写公众号预告、开放报名与公布嘉宾（沈知 public:false），fit 3。materials「录音设备（经同意）」与「全程不录音」冲突，fact 3。
+open_class-1,ai-reviewer-b,5,4,4,5,5,0,0,0,0,独立 AI 评审员 B（非人类评分人）【AI_REVIEW】｜6 段 180 分钟自洽，「分 6 组…每组不超过 8 人」对 45 人可行；但 goal 要求课内完成「4 组模板改写练习」，议程只有 1 个 45 分钟演练段，且 6 组逐组点评未写单组控时，fit 与 executability 记 4。
+open_class-2,ai-reviewer-b,5,4,5,5,5,0,0,0,0,独立 AI 评审员 B（非人类评分人）【AI_REVIEW】｜「分 4 组…每组不超过 8 人」对 32 人正好；「提前 1 小时联调」「时间盒」等控时到位，风险 4 条带应对；嘉宾谢澜（虚构）取自输入，无金额无「已」。仅 45 分钟 4 组逐组点评未给单组时长，executability 4。
+member_exclusive-1,ai-reviewer-b,5,4,4,5,5,0,0,0,0,独立 AI 评审员 B（非人类评分人）【AI_REVIEW】｜60 人「按 3 组…每组不超过 20 人、20 分钟轮换」正好 3 轮 60 分钟，可满足 2 个动线；风险 4 条带应对。但 promotion 用公众号预告与「开放报名」，与「仅限在册会员本人参加」不符，fit 4；轮换无计时手段，executability 4。
+member_exclusive-2,ai-reviewer-b,5,4,4,5,5,0,0,0,0,独立 AI 评审员 B（非人类评分人）【AI_REVIEW】｜50 人「按 3 组…每组不超过 17 人」= 51 席可行；但 target_audience 写「按会员等级分批邀请」，promotion 却公众号预告与「开放报名」，口径不符，fit 4；体验段 60 分钟仅「20 分钟轮换」无计时提示，executability 4。
