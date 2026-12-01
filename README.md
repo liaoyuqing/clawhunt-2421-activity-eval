@@ -1,6 +1,8 @@
 # clawhunt-2421-activity-eval
 
-S5-OPS-014「会员空间平台 · 活动方案评测」交付物：10 份虚构活动输入、10 份模型输出、五维评分说明与 CSV 模板、两名评分人的独立评分结果、评测汇总报告，以及全部检查脚本与证据。
+S5-OPS-014「会员空间平台 · 活动方案评测」交付物：10 份虚构活动输入、10 份模型输出、五维评分说明与 CSV 模板、评测汇总报告，以及全部检查脚本与证据。
+
+> **分数性质说明（请先读）**：`evals/ops/event_plan/scores/rater1.csv` 与 `scores/rater2.csv` 是 `tools/gen_benchmark.py` 用确定性演示表（`DEMO_SCORES = True`）生成的**构造演示分数**，不是两名评分人按 `rubric.md` 独立打分的结果，两份 CSV 的 `note` 列带 `DEMO` 标记。订单点名的「2 名评分人独立打分」这一项**尚未完成**；由这些 CSV 复算出的均分、一票否决次数、分差不超过 1 分的比例（92.00%）等数字全部是**构造演示值**，不可作为真实评测结论。补做真实双人评分的确切步骤见 `evals/ops/event_plan/summary.md` 第 8 节。
 
 全部人名、企业名、场地名、机构名均为虚构：企业名带「示例」前缀或「（虚构）」后缀，人名一律带「（虚构）」后缀。样例只用于离线评测，输出进入 AI 复核队列，不直接对外发送。
 
@@ -13,13 +15,13 @@ evals/ops/event_plan/
   schema/output.schema.json   输出 JSON Schema（S5-OPS-008 契约对齐）
   fixtures/negative-salon-1.json  故意违规的反照样张（AC4 反向对照用，不计入 20 个样例）
   rubric.md          五维评分说明：每维 1-5 分各有判定要点、示例、理由，AC2
-  scores-template.csv         评分表模板（空表）
-  scores/rater1.csv  评分人 1 的独立评分，AC3
-  scores/rater2.csv  评分人 2 的独立评分，AC3
-  summary.md         评测汇总报告（由 CSV 复算生成），AC3
+  scores-template.csv  评分表模板（空表，10 份样本 × 2 名评分人 = 20 行）
+  scores/rater1.csv  DEMO 构造演示分数（非真人打分，note 列带 DEMO 标记），AC3
+  scores/rater2.csv  DEMO 构造演示分数（非真人打分，note 列带 DEMO 标记），AC3
+  summary.md         评测汇总报告（由 CSV 复算生成，含「如何补做真实双人评分」），AC3
   artifacts/         四份可读证据（structure/rubric/summary/fiction.txt）
 tools/
-  gen_benchmark.py   生成输入、跑网关桩、写两份评分 CSV
+  gen_benchmark.py   生成输入、跑网关桩、写两份 DEMO 演示分数 CSV（DEMO_SCORES=True）
   gateway_stub.py    S5-GW 的本地确定性桩（无网络）
   render_rubric.py   由 rubric.py 渲染 rubric.md
   check_fixtures.py  AC1 结构检查 + AC4 虚构/PII 扫描入口
@@ -27,7 +29,7 @@ tools/
   check_rubric.py    AC2 评分说明断言 + AC3 汇总断言
   report.py          从两份 CSV 复算（均分、否决、分差比例、门槛）
   summarize.py       渲染 summary.md；--check 校验报告与 CSV 一致
-  score_report.py    纯文本/JSON 分数快照
+  score_report.py    纯文本/JSON 分数快照（附带 DEMO / EXTERNAL 分数来源标记）
   evidence.py        生成 docs/checks/ 下全部证据日志
 tests/test_benchmark.py      30 条 pytest 用例
 docs/checks/       机读证据日志（ac-points.log 为 AC 逐项对照表）
@@ -60,14 +62,15 @@ python -m pip install -r requirements.txt
 ## 运行与测试
 
 ```
-python tools/gen_benchmark.py         # 重生成 inputs/outputs/fixtures/scores，预期：inputs: 10, outputs: 10 ...
-python tools/summarize.py             # 重生成 summary.md，预期末尾 GATE: PASS
+python tools/gen_benchmark.py         # 重生成 inputs/outputs/fixtures/scores，预期：inputs: 10, outputs: 10 ... 与 DEMO 标记行
+python tools/summarize.py             # 重生成 summary.md，预期末尾 GATE: PASS 与 DEMO 标记行
 python -m pytest                      # 预期：30 passed
 python tools/check_fixtures.py --structure   # 预期：checks: 16, failed: 0
 python tools/check_fixtures.py               # AC4 扫描，预期：violations: 0
 python tools/check_fixtures.py --negative    # 反向对照，预期：negative_case violations: 9 (...）
 python tools/check_rubric.py --all           # 预期：checks: 23, failed: 0
 python tools/summarize.py --check            # 预期：SUMMARY_OK
+python tools/score_report.py                  # 预期：score_source      DEMO (构造演示值，非两名独立评分人的实测打分)
 python tools/evidence.py                     # 重生成 docs/checks/*.log，预期：rows: 43, failed: 0
 ```
 
@@ -77,7 +80,7 @@ python tools/evidence.py                     # 重生成 docs/checks/*.log，预
 | --- | --- | --- | --- |
 | AC1 | inputs 与 outputs 各 10 个文件，覆盖 5 类各 2 份 | `evals/ops/event_plan/inputs/*.json`、`outputs/*.json` 同名成对；`tools/gen_benchmark.py` 生成；`tools/check_fixtures.py --structure` 断言文件名、类型计数、12 字段、五要素、15 分钟粒度、时段自洽与 JSON Schema | `docs/checks/ac1-structure.log`、`artifacts/structure.txt` |
 | AC2 | 评分说明中 5 维每档都有判定示例 | `rubric.md` 由 `tools/rubric.py` + `tools/render_rubric.py` 生成，5 维 × 5 档 = 25 个示例块，每块含判定要点/示例/理由，2 分与 4 分另给锚定，4 条一票否决逐条给正反例 | `docs/checks/ac2-rubric.log`、`artifacts/rubric.txt` |
-| AC3 | 汇总报告含各维均分、否决次数、两人分差 ≤1 的比例 | `tools/report.py` 从两份 CSV 复算，`tools/summarize.py` 渲染 `summary.md`；分母 50 = 10 份 × 5 维 | `docs/checks/ac3-summary.log`、`artifacts/summary.txt` |
+| AC3 | 汇总报告含各维均分、否决次数、两人分差 ≤1 的比例 | `tools/report.py` 从两份 CSV 复算，`tools/summarize.py` 渲染 `summary.md`；分母 50 = 10 份 × 5 维。**注意：两份 CSV 目前是构造演示分数，「2 名评分人独立打分」尚未完成，报告中的数字为构造演示值** | `docs/checks/ac3-summary.log`、`artifacts/summary.txt` |
 | AC4 | 企业名与人名带「示例」或「（虚构）」，脚本检查输出 | `tools/check_fiction.py` 递归扫描 20 个 JSON，检查虚构标识、真实品牌词表、手机号、邮箱、金额、越权表述；`--negative` 用故意违规样张证明检查会变红 | `docs/checks/ac4-fiction.log`、`artifacts/fiction.txt` |
 
 逐项机读对照见 `docs/checks/ac-points.log`（字段：AC编号｜状态项｜期望值｜实测值｜证据文件）。
@@ -86,7 +89,8 @@ python tools/evidence.py                     # 重生成 docs/checks/*.log，预
 
 - 五维：结构完整、可执行性（时间与分工是否合理）、贴合目标人群、事实安全（无编造嘉宾/数据/机构）、语言规范。
 - 一票否决：出现价格或金额计算；编造嘉宾；风险预案少于 3 条；出现「已发送」「已发布」等越权表述。否决与维度均分独立，触发即整份不通过。
-- 两名评分人背对背独立打分，`tools/report.py` 复算，报告中不出现手填数字。
+- 打分流程要求两名评分人背对背独立打分，`tools/report.py` 复算，报告中不出现手填数字。
+- **当前仓库的两份 CSV 是 `tools/gen_benchmark.py` 的构造演示分数**（`DEMO_SCORES = True`，note 列带 DEMO 标记），不是两名评分人的实测打分；`summary.md` 顶部与结论已如实标注该项尚未完成，并给出第 8 节补做步骤。
 - 通过门槛：各维度均分 ≥3.5 且一票否决为 0。
 
 ## 对接点（S5-GW 模型网关与 AI 复核队列）
@@ -99,7 +103,8 @@ python tools/evidence.py                     # 重生成 docs/checks/*.log，预
 
 ## 已知边界
 
-- 两名评分人由本项目内部的确定性评分样张代替真人背对背打分，数值不是真人评审结果；若客户提供真实评分人，按同一 CSV 模板替换 `scores/*.csv` 后重跑 `python tools/summarize.py` 即可。
+- **「2 名评分人独立打分」这一项尚未完成。** 仓库内 `scores/rater1.csv`、`scores/rater2.csv` 由 `tools/gen_benchmark.py` 的确定性演示表生成，是**构造演示分数**，不是真人背对背打分的结果；由它们复算出的均分、否决次数、分差 ≤1 比例 92.00% 等均为**构造演示值**。
+- 补做方法：按 `evals/ops/event_plan/summary.md` 第 8 节的 8 步，两名评分人各自用 `evals/ops/event_plan/scores-template.csv` 填写自己那份 CSV，再运行 `python tools/summarize.py` 覆盖报告；报告的「分数性质」说明会随 `note` 列是否含 `DEMO` 标记自动切换为「人工评分」。
 - 网关为本地桩，10 份输出是桩按模板生成的方案，不是真实大模型生成结果；接入真实网关后输出现象可能变化，评分表与脚本无需修改。
 - 不包含前端评测台（提案明确不含）。
 

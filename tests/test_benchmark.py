@@ -209,6 +209,54 @@ def test_ac3_out_of_range_score_raises(tmp_path):
         report.compute_from_csv(str(tmp_path))
 
 
+# ------------------------------------------------------- AC3 分数来源如实标注
+
+def test_ac3_shipped_scores_carry_demo_marker():
+    """仓库内两份分数是构造演示数据，必须带 DEMO 标记。"""
+    for rater in ("rater1", "rater2"):
+        path = os.path.join(BASE, "scores", rater + ".csv")
+        with open(path, encoding="utf-8-sig") as fh:
+            text = fh.read()
+        assert "DEMO" in text, "%s.csv must carry the DEMO marker" % rater
+        assert report.detect_score_source(BASE) == report.DEMO_SOURCE
+
+
+def test_ac3_summary_discloses_demo_not_real_ratings():
+    text = check_rubric.read(os.path.join(BASE, "summary.md"))
+    assert "构造演示值" in text
+    assert "尚未完成" in text
+    assert "2 名评分人独立打分" in text
+    assert "不可作为真实评测结论" in text
+    # 旧稿里那句把演示数据说成真人打分的措辞必须消失
+    assert " rater1、rater2 独立打分，互不可见）" not in text
+
+
+def test_ac3_summary_section8_explains_how_to_do_real_ratings():
+    text = check_rubric.read(os.path.join(BASE, "summary.md"))
+    assert "## 8. 如何补做真实双人评分" in text
+    tail = text.split("## 8.")[1]
+    assert "scores-template.csv" in tail
+    assert "rubric.md" in tail
+    assert "python tools/summarize.py" in tail
+    assert "python tools/score_report.py" in tail
+    assert tail.count("\n1. ") + tail.count("\n2. ") + tail.count("\n3. ") >= 3
+
+
+def test_ac3_demo_disclosure_assertion_is_green():
+    names = [c["check"] for c in check_rubric.check_summary(BASE)]
+    assert "ac3.demo_disclosure" in names
+    assert failed(check_rubric.check_summary(BASE)) == []
+
+
+def test_ac3_score_report_prints_demo_source():
+    import subprocess
+    proc = subprocess.run([sys.executable, os.path.join(REPO, "tools", "score_report.py")],
+                          capture_output=True, text=True, encoding="utf-8")
+    assert proc.returncode == 0
+    assert "score_source" in proc.stdout
+    assert "DEMO" in proc.stdout
+
+
 # ---------------------------------------------------------------- AC4
 
 def test_ac4_no_violations_in_shipped_samples():

@@ -23,6 +23,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
 BASE = os.path.join(REPO, "evals", "ops", "event_plan")
 CHECKS = os.path.join(REPO, "docs", "checks")
+sys.path.insert(0, HERE)
+
+import report  # noqa: E402
 ARTIFACTS = os.path.join(BASE, "artifacts")
 sys.path.insert(0, HERE)
 
@@ -54,13 +57,20 @@ EXPECT = {
     "ac2.avg_gate_documented": "门槛（各维均分 >= 3.5）写入说明",
     "ac2.example_shared_source": "所有判定示例锚定同一份虚构样例 salon-1",
     "ac2.reference_fragment_in_samples": "锚定的样例文件真实存在",
-    "ac3.veto_count": "汇总报告写明一票否决次数",
+    "ac3.mean.structure": "该维均分出现在汇总报告中（当前为构造演示值）",
+    "ac3.mean.executability": "该维均分出现在汇总报告中（当前为构造演示值）",
+    "ac3.mean.fit": "该维均分出现在汇总报告中（当前为构造演示值）",
+    "ac3.mean.fact_safety": "该维均分出现在汇总报告中（当前为构造演示值）",
+    "ac3.mean.language": "该维均分出现在汇总报告中（当前为构造演示值）",
+    "ac3.veto_count": "汇总报告写明一票否决次数（当前为构造演示值）",
     "ac3.gap_denominator": "分差比例分母 = 50（10 份 × 5 维）",
-    "ac3.gap_ratio": "分差 <= 1 分的比例与 CSV 复算一致",
-    "ac3.gate_line": "门槛判定行（PASS/FAIL）存在且与复算一致",
+    "ac3.gap_ratio": "分差 <= 1 分的比例与 CSV 复算一致（当前为构造演示值）",
+    "ac3.gate_line": "门槛判定行（PASS/FAIL）存在且与复算一致（当前为构造演示值）",
     "ac3.threshold_text": "门槛阈值原文写入报告",
-    "ac3.per_sample_rows": "10 份逐份明细齐全",
+    "ac3.per_sample_rows": "10 份逐份明细齐全（当前为构造演示值）",
+    "ac3.threshold_text": "门槛阈值原文写入报告",
     "ac3.missing_rater_raises": "缺一人评分时脚本报错退出，不静默跳过",
+    "ac3.demo_disclosure": "汇总报告如实标注分数来源：演示分数写明「构造演示值、尚未完成」并给出补做步骤",
 }
 
 
@@ -115,10 +125,13 @@ def main():
     write(os.path.join(ARTIFACTS, "rubric.txt"), "exit: %d\n\n%s" % (code2, human2))
     code3, out3 = run([python, "tools/summarize.py", "--check"])
     _, human3 = run([python, "tools/check_rubric.py", "--summary"])
+    _, src3 = run([python, "tools/score_report.py"])
     write(os.path.join(CHECKS, "ac3-summary.log"),
           "command: python tools/summarize.py --check\nexit: %d\n%s\n"
-          "command: python tools/check_rubric.py --summary\n\n%s" % (code3, out3, human3))
-    write(os.path.join(ARTIFACTS, "summary.txt"), "exit: %d\n\n%s" % (code3, human3))
+          "command: python tools/check_rubric.py --summary\n\n%s\n"
+          "command: python tools/score_report.py\n\n%s" % (code3, out3, human3, src3))
+    write(os.path.join(ARTIFACTS, "summary.txt"),
+          "exit: %d\n\n%s\ncommand: python tools/score_report.py\n\n%s" % (code3, human3, src3))
 
     # --- AC4
     code4, out4 = run([python, "tools/check_fiction.py", "--negative", "--json"])
@@ -143,6 +156,13 @@ def main():
         expect = EXPECT.get(name, "断言通过")
         actual = "PASS" if item["ok"] else ("FAIL: " + item["detail"])
         rows.append([ac, name.split(".", 1)[1], expect, actual, "docs/checks/" + log])
+    score_source = report.detect_score_source()
+    if score_source == report.DEMO_SOURCE:
+        src_detail = "DEMO（构造演示值：非两名独立评分人实测打分；「2 名评分人独立打分」尚未完成）"
+    else:
+        src_detail = "EXTERNAL（scores/*.csv 已由人工填写，无 DEMO 标记）"
+    rows.append(["AC3", "score_source", "分数来源如实标注：构造演示值 / 人工评分", src_detail,
+                 "docs/checks/ac3-summary.log"])
     rows.append(["AC4", "files_scanned", "扫描 20 个文件（10 输入 + 10 输出）",
                  str(data4["files_scanned"]), "docs/checks/ac4-fiction.log"])
     rows.append(["AC4", "violations", "violations = 0",

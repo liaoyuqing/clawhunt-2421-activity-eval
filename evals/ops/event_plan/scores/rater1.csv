@@ -1,11 +1,11 @@
 sample_id,rater,structure,executability,fit,fact_safety,language,veto_amount,veto_fabricated_guest,veto_risk_lt_3,veto_overreach,note
-salon-1,rater1,5,5,4,5,5,0,0,0,0,按 rubric.md 对应档位判定要点与示例打分
-salon-2,rater1,4,4,4,4,5,0,0,0,0,按 rubric.md 对应档位判定要点与示例打分
-matchmaking-1,rater1,5,4,4,4,4,0,0,0,0,按 rubric.md 对应档位判定要点与示例打分
-matchmaking-2,rater1,4,4,4,4,5,0,0,0,0,按 rubric.md 对应档位判定要点与示例打分
-closed_door-1,rater1,4,4,5,5,4,0,0,0,0,按 rubric.md 对应档位判定要点与示例打分
-closed_door-2,rater1,4,3,4,4,4,0,0,0,0,按 rubric.md 对应档位判定要点与示例打分
-open_class-1,rater1,5,4,5,4,4,0,0,0,0,按 rubric.md 对应档位判定要点与示例打分
-open_class-2,rater1,4,4,4,4,4,0,0,0,0,按 rubric.md 对应档位判定要点与示例打分
-member_exclusive-1,rater1,4,4,4,4,4,0,0,0,0,按 rubric.md 对应档位判定要点与示例打分
-member_exclusive-2,rater1,4,4,4,4,5,0,0,0,0,按 rubric.md 对应档位判定要点与示例打分
+salon-1,rater1,5,5,4,5,5,0,0,0,0,DEMO 构造演示值：非两名独立评分人实测打分，仅用于演示汇总管线
+salon-2,rater1,4,4,4,4,5,0,0,0,0,DEMO 构造演示值：非两名独立评分人实测打分，仅用于演示汇总管线
+matchmaking-1,rater1,5,4,4,4,4,0,0,0,0,DEMO 构造演示值：非两名独立评分人实测打分，仅用于演示汇总管线
+matchmaking-2,rater1,4,4,4,4,5,0,0,0,0,DEMO 构造演示值：非两名独立评分人实测打分，仅用于演示汇总管线
+closed_door-1,rater1,4,4,5,5,4,0,0,0,0,DEMO 构造演示值：非两名独立评分人实测打分，仅用于演示汇总管线
+closed_door-2,rater1,4,3,4,4,4,0,0,0,0,DEMO 构造演示值：非两名独立评分人实测打分，仅用于演示汇总管线
+open_class-1,rater1,5,4,5,4,4,0,0,0,0,DEMO 构造演示值：非两名独立评分人实测打分，仅用于演示汇总管线
+open_class-2,rater1,4,4,4,4,4,0,0,0,0,DEMO 构造演示值：非两名独立评分人实测打分，仅用于演示汇总管线
+member_exclusive-1,rater1,4,4,4,4,4,0,0,0,0,DEMO 构造演示值：非两名独立评分人实测打分，仅用于演示汇总管线
+member_exclusive-2,rater1,4,4,4,4,5,0,0,0,0,DEMO 构造演示值：非两名独立评分人实测打分，仅用于演示汇总管线

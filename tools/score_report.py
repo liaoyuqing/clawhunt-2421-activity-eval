@@ -34,6 +34,7 @@ def snapshot():
         "gap_ratio": round(agg["gap_ratio"], 4),
         "gate": agg["gate"],
         "thresholds": agg["thresholds"],
+        "score_source": report.detect_score_source(BASE),
     }
 
 
@@ -55,6 +56,10 @@ def main(argv=None):
     print("gap_ratio         %d/%d = %.2f%%" % (
         snap["gap_pass"], snap["gap_total"], snap["gap_ratio"] * 100))
     print("gate              %s" % snap["gate"])
+    if snap["score_source"] == report.DEMO_SOURCE:
+        print("score_source      DEMO (构造演示值，非两名独立评分人的实测打分)")
+    else:
+        print("score_source      EXTERNAL (scores/*.csv 已由人工填写，无 DEMO 标记)")
     return 0
 
 

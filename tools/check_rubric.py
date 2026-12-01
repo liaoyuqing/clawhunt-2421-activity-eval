@@ -117,22 +117,37 @@ def check_summary(base=BASE):
 
     text = read(os.path.join(base, "summary.md"))
     agg = report.compute_from_csv(base)
+    source = report.detect_score_source(base)
+    demo = source == report.DEMO_SOURCE
+    # 演示分数不是实测一致率，证据行必须写明「构造演示值」。
+    tag = "（构造演示值）" if demo else ""
 
     for code in rubric.DIM_CODES:
         value = "%.3f" % agg["dim_means"][code]
-        add("ac3.mean.%s" % code, value in text, "dim mean %s = %s present" % (code, value))
+        add("ac3.mean.%s" % code, value in text, "dim mean %s = %s present%s" % (code, value, tag))
 
     add("ac3.veto_count", ("否决次数：**%d**" % agg["veto_count"]) in text,
-        "veto count %d present" % agg["veto_count"])
+        "veto count %d present%s" % (agg["veto_count"], tag))
     add("ac3.gap_denominator", ("/ %d" % agg["gap_total"]) in text and agg["gap_total"] == 50,
         "gap denominator = %d (expect 50 = 10 samples x 5 dimensions)" % agg["gap_total"])
     add("ac3.gap_ratio", ("%.2f%%" % (agg["gap_ratio"] * 100)) in text,
-        "gap ratio %.2f%% present" % (agg["gap_ratio"] * 100))
-    add("ac3.gate_line", ("- 结论：**%s**" % agg["gate"]) in text, "gate line %s present" % agg["gate"])
+        "gap ratio %.2f%% present%s" % (agg["gap_ratio"] * 100, tag))
+    add("ac3.gate_line", ("- 结论：**%s**" % agg["gate"]) in text, "gate line %s present%s" % (agg["gate"], tag))
     add("ac3.threshold_text", ("各维度均分不低于 %.1f 且一票否决为 %d" % (
         rubric.GATE_AVG_MIN, rubric.GATE_VETO_MAX)) in text, "threshold sentence present")
     add("ac3.per_sample_rows", all(sid in text for sid in [r["sample_id"] for r in agg["per_sample"]]),
         "all 10 sample ids listed")
+
+    # 分数来源必须与报告的措辞一致：演示分数要说成构造演示值，实测分数不得带 DEMO 标记。
+    if source == report.DEMO_SOURCE:
+        missing_demo = [kw for kw in ("构造演示值", "尚未完成", "如何补做真实双人评分", "DEMO")
+                        if kw not in text]
+        add("ac3.demo_disclosure", not missing_demo,
+            "DEMO scores: summary.md discloses 构造演示值 / 尚未完成 / 补做步骤 (missing=%s)"
+            % missing_demo)
+    else:
+        add("ac3.demo_disclosure", "DEMO" not in text.split("## 8.")[0],
+            "real scores: summary.md carries no DEMO marker")
     return results
 
 
