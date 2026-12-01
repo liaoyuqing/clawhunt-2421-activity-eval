@@ -29,6 +29,23 @@ def load(sub, name):
         return json.load(fh)
 
 
+def run_tool(*args):
+    """Run a tools/ script in a child process with a pinned UTF-8 stdout.
+
+    Without PYTHONIOENCODING the child inherits the console code page (gbk on a
+    zh-CN Windows console) and emits GBK bytes; decoding that as UTF-8 raises
+    UnicodeDecodeError inside the reader thread and leaves proc.stdout as None.
+    Pinning the child's encoding makes the test independent of the host console.
+    """
+    import subprocess
+    env = dict(os.environ)
+    env["PYTHONIOENCODING"] = "utf-8"
+    env["PYTHONUTF8"] = "1"
+    return subprocess.run([sys.executable] + list(args),
+                          capture_output=True, text=True, encoding="utf-8",
+                          errors="replace", env=env)
+
+
 def failed(checks):
     return [c for c in checks if not c["ok"]]
 
@@ -249,11 +266,20 @@ def test_ac3_demo_disclosure_assertion_is_green():
 
 
 def test_ac3_score_report_prints_demo_source():
-    import subprocess
-    proc = subprocess.run([sys.executable, os.path.join(REPO, "tools", "score_report.py")],
-                          capture_output=True, text=True, encoding="utf-8")
-    assert proc.returncode == 0
+    proc = run_tool(os.path.join(REPO, "tools", "score_report.py"))
+    assert proc.returncode == 0, proc.stderr
+    assert proc.stdout, "child process produced no stdout (encoding mismatch?)"
     assert "score_source" in proc.stdout
+    assert "DEMO" in proc.stdout
+    # 演示模式下每个数字都要带「构造演示值」标记
+    assert "[构造演示值]" in proc.stdout
+
+
+def test_ac3_summarize_check_prints_demo_source():
+    proc = run_tool(os.path.join(REPO, "tools", "summarize.py"), "--check")
+    assert proc.returncode == 0, proc.stderr
+    assert proc.stdout, "child process produced no stdout (encoding mismatch?)"
+    assert "SUMMARY_OK" in proc.stdout
     assert "DEMO" in proc.stdout
 
 
